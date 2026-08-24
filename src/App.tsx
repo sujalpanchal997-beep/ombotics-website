@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const WHATSAPP_NUMBER = "917224996889";
 const PHONE_NUMBER = "+91 72249 96889";
-const EMAIL = "contact@ombotics.in";
+const EMAIL = "sujalpanchal997@gmail.com";
 
 const services = [
   { icon: "⚙️", code: "SVC-01", title: "Robotics Kits", desc: "Complete DIY robotics kits for students, hobbyists, and engineers. From beginner to advanced.", tags: ["DIY", "Educational"] },
@@ -31,7 +31,7 @@ const products = [
     name: "ESP32 Dev Board",
     price: 300,
     category: "Microcontroller",
-    icon: "c:\Users\SUJAL\Downloads\images (3).ico",
+    icon: "📡",
     desc: "Dual-core WiFi + Bluetooth module. Ideal for IoT and wireless projects.",
     badge: "Popular",
     badgeColor: "#0099cc",
