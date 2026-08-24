@@ -1,0 +1,10 @@
+{
+  "description": "Connect with OmBotics for robotics kits, 3D printing services, and workshops, all while enjoying seamless inquiries via WhatsApp, call, or email.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
