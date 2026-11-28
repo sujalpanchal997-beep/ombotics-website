@@ -23,7 +23,7 @@ const products = [
     icon: "🟦", 
     desc: "The classic ATmega328P board. Perfect for beginners and rapid prototyping.",
     badge: "Bestseller",
-    badgeColor: "#f59e0b",
+    badgeColor: "#2457d6",
     specs: ["16 MHz", "14 Digital I/O", "6 Analog In"],
   },
   {
@@ -34,7 +34,7 @@ const products = [
     icon: "📡",
     desc: "Dual-core WiFi + Bluetooth module. Ideal for IoT and wireless projects.",
     badge: "Popular",
-    badgeColor: "#0099cc",
+    badgeColor: "#2457d6",
     specs: ["240 MHz", "WiFi + BT", "34 GPIO"],
   },
   {
@@ -56,17 +56,7 @@ const products = [
     icon: "🔊",
     desc: "Distance measurement sensor with 2cm–400cm range. Essential for obstacle avoidance.",
     badge: "New Stock",
-    badgeColor: "#10b981",
-    specs: ["2–400 cm", "±3mm accuracy", "5V"],
-  },
-  {id: "P004",
-    name: "Ultrasonic Sensor HC-SR04",
-    price: 120,
-    category: "Sensor",
-    icon: "🔊",
-    desc: "Distance measurement sensor with 2cm–400cm range. Essential for obstacle avoidance.",
-    badge: "New Stock",
-    badgeColor: "#10b981",
+    badgeColor: "#2457d6",
     specs: ["2–400 cm", "±3mm accuracy", "5V"],
   }
 ];
@@ -122,45 +112,47 @@ export default function App() {
   const filteredProducts = activeFilter === "All" ? products : products.filter((p) => p.category === activeFilter);
   const cartCount = cart.reduce((s, i) => s + i.qty, 0);
   const isComponentsPage = window.location.pathname === "/components";
+  const sectionHref = (label: string) =>
+    label === "Components" ? "/components" : isComponentsPage ? `/#${label.toLowerCase()}` : `#${label.toLowerCase()}`;
 
   return (
-    <div style={{ background: "#f5f7fa", color: "#111827", minHeight: "100vh" }}>
+    <div style={{ background: "#ffffff", color: "#262a31", minHeight: "100vh" }}>
 
       {/* NAV */}
-      <nav style={{ background: "#ffffffee", borderBottom: "1px solid #e5e9f0", backdropFilter: "blur(12px)", position: "sticky", top: 0, zIndex: 100 }}>
+      <nav style={{ background: "#111318", borderBottom: "1px solid #25282f", backdropFilter: "blur(12px)", position: "sticky", top: 0, zIndex: 100 }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 66 }}>
-            <a href="#" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+            <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
               <div style={{
                 width: 36, height: 36,
-                background: "linear-gradient(135deg, #0099cc, #7c3aed)",
+                background: "#2457d6",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
                 fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 14, color: "#fff",
               }}>OM</div>
               <span style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 21, letterSpacing: "0.05em", color: "#111827" }}>
-                OMB<span style={{ color: "#0099cc" }}>OTICS</span>
+                OMB<span style={{ color: "#2457d6" }}>OTICS</span>
               </span>
             </a>
 
             <div style={{ display: "flex", gap: 4, alignItems: "center" }} className="hidden-mobile">
               {navLinks.map((l) => (
-                <a key={l} href={l === "Components" ? "/components" : `#${l.toLowerCase()}`}
+                <a key={l} href={sectionHref(l)}
                   style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, fontSize: 14, letterSpacing: "0.08em", textTransform: "uppercase", color: "#6b7280", textDecoration: "none", padding: "6px 14px", transition: "color 0.2s" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "#0099cc")}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#2457d6")}
                   onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}
                 >{l}</a>
               ))}
 
               {/* Cart */}
               <button onClick={() => setCartOpen(true)}
-                style={{ position: "relative", background: "#f0f9ff", border: "1px solid #bae6fd", color: "#0099cc", padding: "7px 14px", cursor: "pointer", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 14, display: "flex", alignItems: "center", gap: 6, transition: "all 0.2s" }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = "#e0f4ff"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = "#f0f9ff"; }}
+                style={{ position: "relative", background: "#25282f", border: "1px solid #3b3f47", color: "#ffffff", padding: "7px 14px", cursor: "pointer", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 14, display: "flex", alignItems: "center", gap: 6, transition: "all 0.2s" }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = "#2457d6"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = "#25282f"; }}
               >
                 🛒 Cart
                 {cartCount > 0 && (
-                  <span style={{ background: "#0099cc", color: "#fff", borderRadius: "50%", width: 18, height: 18, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>{cartCount}</span>
+                  <span style={{ background: "#2457d6", color: "#fff", borderRadius: "50%", width: 18, height: 18, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontFamily: "'Inter', sans-serif", fontWeight: 700 }}>{cartCount}</span>
                 )}
               </button>
 
@@ -180,7 +172,7 @@ export default function App() {
           {menuOpen && (
             <div style={{ padding: "12px 0", borderTop: "1px solid #e5e9f0", display: "flex", flexDirection: "column", gap: 2 }}>
               {navLinks.map((l) => (
-                <a key={l} href={l === "Components" ? "/components" : `#${l.toLowerCase()}`} onClick={() => setMenuOpen(false)}
+                <a key={l} href={sectionHref(l)} onClick={() => setMenuOpen(false)}
                   style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, fontSize: 15, letterSpacing: "0.08em", textTransform: "uppercase", color: "#6b7280", textDecoration: "none", padding: "10px 4px" }}>
                   {l}
                 </a>
@@ -212,7 +204,7 @@ export default function App() {
                     <div key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 16px", background: "#f9fafb", border: "1px solid #e5e9f0" }}>
                       <div>
                         <div style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, fontSize: 15 }}>{item.name}</div>
-                        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "#0099cc", marginTop: 2 }}>₹{item.price} × {item.qty}</div>
+                        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "#2457d6", marginTop: 2 }}>₹{item.price} × {item.qty}</div>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                         <span style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 16 }}>₹{item.price * item.qty}</span>
@@ -228,7 +220,7 @@ export default function App() {
               <div style={{ padding: "20px 24px", borderTop: "1px solid #e5e9f0" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
                   <span style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, fontSize: 17 }}>Total</span>
-                  <span style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 22, color: "#0099cc" }}>₹{cartTotal()}</span>
+                  <span style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 22, color: "#2457d6" }}>₹{cartTotal()}</span>
                 </div>
                 <button onClick={orderOnWhatsApp} className="btn-primary" style={{ width: "100%", textAlign: "center", fontSize: 14 }}>
                   Order via WhatsApp →
@@ -242,34 +234,32 @@ export default function App() {
         </div>
       )}
 
-      {!isComponentsPage && (<>\n      {/* HERO */}
+      {!isComponentsPage && (<>
+      {/* HERO */}
       <section id="hero" className="grid-bg" style={{ minHeight: "90vh", display: "flex", alignItems: "center", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", top: "15%", right: "8%", width: 480, height: 480, background: "radial-gradient(circle, rgba(0,153,204,0.1) 0%, transparent 70%)", pointerEvents: "none" }} />
         <div style={{ position: "absolute", bottom: "10%", left: "3%", width: 360, height: 360, background: "radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 70%)", pointerEvents: "none" }} />
 
         <div style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px", width: "100%" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }} className="hero-grid">
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }} className="hero-grid hero-main-grid">
             <div>
-              <div style={{ marginBottom: 20 }}>
-                <span className="tag">// Robotics & Automation Startup</span>
-              </div>
               <h1 style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: "clamp(44px, 7vw, 82px)", lineHeight: 0.95, margin: "0 0 22px", letterSpacing: "-0.01em", color: "#111827" }}>
                 BUILD THE{" "}
-                <span style={{ color: "#0099cc", display: "block" }}>FUTURE</span>
+                <span style={{ color: "#2457d6", display: "block" }}>FUTURE</span>
                 WITH US
               </h1>
               <p style={{ color: "#6b7280", fontSize: 17, lineHeight: 1.7, maxWidth: 460, margin: "0 0 36px" }}>
                 Ombotics delivers robotics kits, 3D printing, workshops, humanoid robotics, and full automation solutions across India.
               </p>
               <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-                <a href="#shop" className="btn-primary" style={{ textDecoration: "none", fontSize: 14 }}>Shop Now →</a>
+                <a href="/components" className="btn-primary" style={{ textDecoration: "none", fontSize: 14 }}>Shop Now →</a>
                 <a href="#services" className="btn-outline" style={{ textDecoration: "none", fontSize: 14 }}>Our Services</a>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 20, marginTop: 56, paddingTop: 36, borderTop: "1px solid #e5e9f0" }} className="stats-grid">
                 {stats.map((s) => (
                   <div key={s.label}>
-                    <div style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 30, color: "#0099cc", lineHeight: 1 }}>{s.value}</div>
+                    <div style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 30, color: "#2457d6", lineHeight: 1 }}>{s.value}</div>
                     <div style={{ fontSize: 11, color: "#9ca3af", marginTop: 4, fontFamily: "'JetBrains Mono', monospace" }}>{s.label}</div>
                   </div>
                 ))}
@@ -277,14 +267,14 @@ export default function App() {
             </div>
 
             <div className="animate-float">
-              <div style={{ background: "#fff", border: "1px solid #e5e9f0", overflow: "hidden", boxShadow: "0 24px 64px rgba(0,153,204,0.12)" }}>
+              <div style={{ background: "#fff", border: "1px solid #dfe2e7", overflow: "hidden", boxShadow: "0 18px 44px rgba(17,19,24,0.10)" }}>
                 <img
-                  src="https://images.unsplash.com/photo-1655393001768-d946c97d6fd1?w=700&h=500&fit=crop&auto=format"
-                  alt="Robotic arm"
+                  src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900&h=650&fit=crop&auto=format"
+                  alt="Humanoid robot representing robotics and automation"
                   style={{ width: "100%", height: 400, objectFit: "cover", display: "block" }}
                 />
                 <div style={{ padding: "14px 18px", borderTop: "1px solid #e5e9f0", display: "flex", alignItems: "center", gap: 10 }}>
-                  <div style={{ width: 8, height: 8, background: "#10b981", borderRadius: "50%" }} />
+                  <div style={{ width: 8, height: 8, background: "#2457d6", borderRadius: "50%" }} />
                   <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#6b7280" }}>OMBOTICS SYSTEM ONLINE</span>
                 </div>
               </div>
@@ -295,14 +285,17 @@ export default function App() {
 
       <div className="divider" />
 
-      </>)}\n\n      {isComponentsPage && (<>\n      {/* SHOP */}
+      </>)}
+
+      {isComponentsPage && (<>
+      {/* SHOP */}
       <section id="shop" style={{ padding: "100px 24px", background: "#ffffff" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 48, flexWrap: "wrap", gap: 20 }}>
             <div>
               <div className="section-label" style={{ marginBottom: 10 }}>// Electronic Components Store</div>
               <h2 style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 56px)", margin: 0, lineHeight: 1 }}>
-                SHOP <span style={{ color: "#0099cc" }}>COMPONENTS</span>
+                SHOP <span style={{ color: "#2457d6" }}>COMPONENTS</span>
               </h2>
             </div>
             <div style={{ display: "flex", gap: 8 }}>
@@ -311,9 +304,9 @@ export default function App() {
                   style={{
                     fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase",
                     padding: "7px 16px", border: "1px solid", cursor: "pointer", transition: "all 0.2s",
-                    background: activeFilter === c ? "#0099cc" : "transparent",
+                    background: activeFilter === c ? "#2457d6" : "transparent",
                     color: activeFilter === c ? "#fff" : "#6b7280",
-                    borderColor: activeFilter === c ? "#0099cc" : "#e5e9f0",
+                    borderColor: activeFilter === c ? "#2457d6" : "#dfe2e7",
                   }}>
                   {c}
                 </button>
@@ -372,7 +365,7 @@ export default function App() {
           <div style={{ marginTop: 40, padding: "20px 28px", background: "#f0f9ff", border: "1px solid #bae6fd", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
             <span style={{ fontSize: 24 }}>💬</span>
             <div>
-              <div style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 16, color: "#0099cc" }}>Need bulk order or custom components?</div>
+              <div style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 16, color: "#2457d6" }}>Need bulk order or custom components?</div>
               <div style={{ fontSize: 13, color: "#6b7280" }}>Contact us on WhatsApp for wholesale pricing and custom sourcing.</div>
             </div>
             <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi, I need bulk order pricing for components.")}`}
@@ -386,13 +379,16 @@ export default function App() {
 
       <div className="divider" />
 
-      </>)}\n\n      {!isComponentsPage && (<>\n      {/* SERVICES */}
+      </>)}
+
+      {!isComponentsPage && (<>
+      {/* SERVICES */}
       <section id="services" style={{ padding: "100px 24px" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <div style={{ marginBottom: 56 }}>
             <div className="section-label" style={{ marginBottom: 10 }}>// What We Do</div>
             <h2 style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 56px)", margin: 0, lineHeight: 1 }}>
-              OUR <span style={{ color: "#0099cc" }}>SERVICES</span>
+              OUR <span style={{ color: "#2457d6" }}>SERVICES</span>
             </h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 16 }}>
@@ -409,7 +405,7 @@ export default function App() {
                 </div>
                 <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi, I want to know more about your ${s.title} service.`)}`}
                   target="_blank" rel="noopener noreferrer"
-                  style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#0099cc", textDecoration: "none", letterSpacing: "0.08em" }}>
+                  style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#2457d6", textDecoration: "none", letterSpacing: "0.08em" }}>
                   INQUIRE →
                 </a>
               </div>
@@ -427,7 +423,7 @@ export default function App() {
             <div>
               <div className="section-label" style={{ marginBottom: 10 }}>// Learn & Build</div>
               <h2 style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 52px)", margin: "0 0 20px", lineHeight: 1.05 }}>
-                ROBOTICS & 3D PRINTING <span style={{ color: "#0099cc" }}>WORKSHOPS</span>
+                ROBOTICS & 3D PRINTING <span style={{ color: "#2457d6" }}>WORKSHOPS</span>
               </h2>
               <p style={{ color: "#6b7280", fontSize: 15, lineHeight: 1.75, margin: "0 0 28px" }}>
                 Expert-led, hands-on workshops for schools, colleges, and corporate teams. From basic electronics to building a fully functional robot.
@@ -439,7 +435,7 @@ export default function App() {
                   { label: "Weekend Bootcamps", detail: "Intensive 1–2 day sessions open to all skill levels" },
                 ].map((item) => (
                   <div key={item.label} style={{ display: "flex", gap: 14, padding: "14px 18px", background: "#f5f7fa", border: "1px solid #e5e9f0" }}>
-                    <div style={{ width: 3, background: "#0099cc", flexShrink: 0 }} />
+                    <div style={{ width: 3, background: "#2457d6", flexShrink: 0 }} />
                     <div>
                       <div style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, fontSize: 15, marginBottom: 2 }}>{item.label}</div>
                       <div style={{ color: "#9ca3af", fontSize: 13 }}>{item.detail}</div>
@@ -460,7 +456,7 @@ export default function App() {
                 style={{ width: "100%", height: 440, objectFit: "cover", display: "block", boxShadow: "0 20px 60px rgba(0,153,204,0.12)" }}
               />
               <div style={{ position: "absolute", top: 18, right: 18, background: "#fff", border: "1px solid #e5e9f0", padding: "10px 16px", boxShadow: "0 4px 16px rgba(0,0,0,0.08)" }}>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#0099cc" }}>50+ SESSIONS CONDUCTED</span>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#2457d6" }}>50+ SESSIONS CONDUCTED</span>
               </div>
             </div>
           </div>
@@ -475,7 +471,7 @@ export default function App() {
           <div style={{ marginBottom: 56 }}>
             <div className="section-label" style={{ marginBottom: 10 }}>// The Team</div>
             <h2 style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 56px)", margin: 0, lineHeight: 1 }}>
-              BEHIND <span style={{ color: "#0099cc" }}>OMBOTICS</span>
+              BEHIND <span style={{ color: "#2457d6" }}>OMBOTICS</span>
             </h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48 }} className="hero-grid">
@@ -498,8 +494,8 @@ export default function App() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {[
-                { initials: "SP", name: "Sujal Panchal", role: "FOUNDER", color: "#0099cc", desc: "Robotics engineer and innovator driving Ombotics' vision of accessible, world-class automation." },
-                { initials: "AM", name: "Aaditya Mulewa", role: "CO-FOUNDER", color: "#7c3aed", desc: "Co-leading Ombotics' growth, partnerships, and cutting-edge robotics research initiatives." },
+                { initials: "SP", name: "Sujal Panchal", role: "FOUNDER", color: "#2457d6", desc: "Robotics engineer and innovator driving Ombotics' vision of accessible, world-class automation." },
+                { initials: "AM", name: "Aaditya Mulewa", role: "CO-FOUNDER", color: "#2457d6", desc: "Co-leading Ombotics' growth, partnerships, and cutting-edge robotics research initiatives." },
               ].map((person) => (
                 <div key={person.name}
                   style={{ display: "flex", gap: 18, padding: 24, background: "#ffffff", border: "1px solid #e5e9f0", transition: "all 0.2s" }}
@@ -529,7 +525,7 @@ export default function App() {
           <div style={{ marginBottom: 56 }}>
             <div className="section-label" style={{ marginBottom: 10 }}>// Get In Touch</div>
             <h2 style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 56px)", margin: 0, lineHeight: 1 }}>
-              CONTACT <span style={{ color: "#0099cc" }}>US</span>
+              CONTACT <span style={{ color: "#2457d6" }}>US</span>
             </h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60 }} className="hero-grid">
@@ -539,9 +535,9 @@ export default function App() {
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {[
-                  { href: `https://wa.me/${WHATSAPP_NUMBER}`, icon: "💬", label: "WHATSAPP — FASTEST RESPONSE", value: PHONE_NUMBER, color: "#25d366" },
-                  { href: `tel:${PHONE_NUMBER}`, icon: "📞", label: "CALL US", value: PHONE_NUMBER, color: "#0099cc" },
-                  { href: `mailto:${EMAIL}`, icon: "✉️", label: "EMAIL US", value: EMAIL, color: "#7c3aed" },
+                  { href: `https://wa.me/${WHATSAPP_NUMBER}`, icon: "💬", label: "WHATSAPP — FASTEST RESPONSE", value: PHONE_NUMBER, color: "#2457d6" },
+                  { href: "tel:+917224996889", icon: "📞", label: "CALL US", value: PHONE_NUMBER, color: "#2457d6" },
+                  { href: `mailto:${EMAIL}`, icon: "✉️", label: "EMAIL US", value: EMAIL, color: "#2457d6" },
                 ].map((c) => (
                   <a key={c.label} href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
                     style={{ display: "flex", gap: 16, alignItems: "center", padding: "18px 22px", background: "#f9fafb", border: "1px solid #e5e9f0", textDecoration: "none", transition: "all 0.2s" }}
@@ -560,7 +556,7 @@ export default function App() {
             </div>
 
             <div style={{ background: "#f9fafb", border: "1px solid #e5e9f0", padding: 36 }}>
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#0099cc", marginBottom: 24 }}>&gt; SEND INQUIRY — FORWARDED TO WHATSAPP</div>
+              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#2457d6", marginBottom: 24 }}>&gt; SEND INQUIRY — FORWARDED TO WHATSAPP</div>
               <form onSubmit={handleWhatsApp} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                   <div>
@@ -597,15 +593,17 @@ export default function App() {
 
       <div className="divider" />
 
-      </>)}\n\n      {/* FOOTER */}
-      <footer style={{ padding: "48px 24px", background: "#111827" }}>
+      </>)}
+
+      {/* FOOTER */}
+      <footer style={{ padding: "48px 24px", background: "#111318" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: 48, marginBottom: 40 }} className="footer-grid">
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-                <div style={{ width: 32, height: 32, background: "linear-gradient(135deg, #0099cc, #7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 12, color: "#fff" }}>OM</div>
+                <div style={{ width: 32, height: 32, background: "#2457d6", display: "flex", alignItems: "center", justifyContent: "center", clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 12, color: "#fff" }}>OM</div>
                 <span style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 19, letterSpacing: "0.05em", color: "#fff" }}>
-                  OMB<span style={{ color: "#0099cc" }}>OTICS</span>
+                  OMB<span style={{ color: "#2457d6" }}>OTICS</span>
                 </span>
               </div>
               <p style={{ color: "#9ca3af", fontSize: 14, lineHeight: 1.7, maxWidth: 280, margin: 0 }}>
@@ -613,21 +611,21 @@ export default function App() {
               </p>
             </div>
             <div>
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#0099cc", marginBottom: 14, letterSpacing: "0.1em" }}>SERVICES</div>
+              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#2457d6", marginBottom: 14, letterSpacing: "0.1em" }}>SERVICES</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
                 {services.slice(0, 5).map((s) => (
-                  <a key={s.code} href="#services" style={{ color: "#6b7280", fontSize: 13, textDecoration: "none", transition: "color 0.2s" }}
+                  <a key={s.code} href={isComponentsPage ? "/#services" : "#services"} style={{ color: "#6b7280", fontSize: 13, textDecoration: "none", transition: "color 0.2s" }}
                     onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
                     onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}>{s.title}</a>
                 ))}
               </div>
             </div>
             <div>
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#0099cc", marginBottom: 14, letterSpacing: "0.1em" }}>CONTACT</div>
+              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#2457d6", marginBottom: 14, letterSpacing: "0.1em" }}>CONTACT</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" style={{ color: "#6b7280", fontSize: 13, textDecoration: "none" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#25d366")} onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}>💬 WhatsApp</a>
-                <a href={`tel:${PHONE_NUMBER}`} style={{ color: "#6b7280", fontSize: 13, textDecoration: "none" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#0099cc")} onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}>📞 {PHONE_NUMBER}</a>
-                <a href={`mailto:${EMAIL}`} style={{ color: "#6b7280", fontSize: 13, textDecoration: "none" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#7c3aed")} onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}>✉️ {EMAIL}</a>
+                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" style={{ color: "#6b7280", fontSize: 13, textDecoration: "none" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#2457d6")} onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}>💬 WhatsApp</a>
+                <a href={`tel:${PHONE_NUMBER}`} style={{ color: "#6b7280", fontSize: 13, textDecoration: "none" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#2457d6")} onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}>📞 {PHONE_NUMBER}</a>
+                <a href={`mailto:${EMAIL}`} style={{ color: "#6b7280", fontSize: 13, textDecoration: "none" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#2457d6")} onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}>✉️ {EMAIL}</a>
               </div>
             </div>
           </div>
