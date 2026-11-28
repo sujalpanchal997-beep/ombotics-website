@@ -495,7 +495,6 @@ export default function App() {
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {[
                 { initials: "SP", name: "Sujal Panchal", role: "FOUNDER", color: "#2457d6", desc: "Robotics engineer and innovator driving Ombotics' vision of accessible, world-class automation." },
-                { initials: "AM", name: "Aaditya Mulewa", role: "CO-FOUNDER", color: "#2457d6", desc: "Co-leading Ombotics' growth, partnerships, and cutting-edge robotics research initiatives." },
               ].map((person) => (
                 <div key={person.name}
                   style={{ display: "flex", gap: 18, padding: 24, background: "#ffffff", border: "1px solid #e5e9f0", transition: "all 0.2s" }}
